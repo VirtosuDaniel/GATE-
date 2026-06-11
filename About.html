@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About GATE Education — Your On-the-Ground Team in Craiova | GATE Education</title>
+<meta name="description" content="GATE Education is a Craiova-based education consultancy guiding international students into Romanian universities — transparent, local, end-to-end.">
+<link rel="icon" type="image/png" href="assets/gate-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  .about-grid .ph { aspect-ratio: 4/3; }
+  @media (max-width: 920px) { .about-grid { grid-template-columns: 1fr; } }
+  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 920px) { .values { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <section class="page-hero" data-screen-label="About — Hero">
+    <div class="container">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a><span>/</span><span data-i18n="nav.about">About</span></nav>
+      <h1 data-i18n="page.about.title">About us</h1>
+      <p class="lead">A Romania-based team guiding international students end-to-end — with a real office in Craiova and real people who answer.</p>
+    </div>
+  </section>
+
+  <section class="section" data-screen-label="About — Story">
+    <div class="container about-grid">
+      <div>
+        <span class="kicker">Our story</span>
+        <h2>We live where you'll study</h2>
+        <p style="margin-top:16px; color:var(--muted-deep);">Most agencies promising admission to Romanian universities operate from thousands of kilometers away. GATE Education was founded on a simple belief: students deserve a partner <strong>on the ground</strong> — someone who can walk into the university office, talk to the immigration inspectorate, and meet you at the airport.</p>
+        <p style="margin-top:14px; color:var(--muted-deep);">From our base in Craiova, we've built relationships with admission offices across the country. We specialize in medical programs — Medicine, Dentistry, Pharmacy — and handle applications to any field at any Romanian university. Every step is transparent: clear packages, clear timelines, and honest answers even when the answer is "this program isn't right for you."</p>
+      </div>
+      <div class="ph" aria-label="Photo placeholder">team photo —<br>GATE Education office, Craiova</div>
+    </div>
+  </section>
+
+  <section class="section tinted" data-screen-label="About — Values">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">What we stand for</span>
+        <h2>Three promises</h2>
+      </div>
+      <div class="values">
+        <div class="card">
+          <h3>Transparency</h3>
+          <p>Clear packages and indicative prices published up front. Government and university fees billed at cost. No surprises, ever.</p>
+        </div>
+        <div class="card">
+          <h3>Local presence</h3>
+          <p>An office in Craiova and a team that knows Romanian universities, ministries and immigration offices from the inside.</p>
+        </div>
+        <div class="card">
+          <h3>End-to-end care</h3>
+          <p>We don't disappear after the acceptance letter. Visa, arrival, residence permit, renewals — we stay with you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-screen-label="About — Testimonials">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Testimonials</span>
+        <h2>What students say</h2>
+        <p class="small muted">Placeholder testimonials — replace with real student quotes.</p>
+      </div>
+      <div class="testimonials">
+        <div class="card testimonial">
+          <blockquote>"[TESTIMONIAL — visa process and airport welcome.]"</blockquote>
+          <div class="who"><span class="avatar">A·K</span><div><strong>[Student name]</strong><span>Jordan — Medicine, UMF Craiova</span></div></div>
+        </div>
+        <div class="card testimonial">
+          <blockquote>"[TESTIMONIAL — applying from Nigeria, acceptance letter in time.]"</blockquote>
+          <div class="who"><span class="avatar">C·O</span><div><strong>[Student name]</strong><span>Nigeria — Dentistry, Carol Davila</span></div></div>
+        </div>
+        <div class="card testimonial">
+          <blockquote>"[TESTIMONIAL — a parent's perspective on transparency.]"</blockquote>
+          <div class="who"><span class="avatar">M·B</span><div><strong>[Parent name]</strong><span>Morocco — parent of a Pharmacy student</span></div></div>
+        </div>
+      </div>
+      <div class="cta-band" style="margin-top:48px;">
+        <div>
+          <h2>Talk to a real person</h2>
+          <p>Message us on WhatsApp and a member of our Craiova team will reply.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-amber btn-lg" href="Contact.html" data-i18n="cta.consult">Free Consultation</a>
+          <a class="btn btn-white btn-lg" href="#" title="[WHATSAPP NUMBER]" data-i18n="cta.whatsapp">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/site.js"></script>
+<script>EBR.init({ active: "about" });</script>
+
+</body>
+</html>

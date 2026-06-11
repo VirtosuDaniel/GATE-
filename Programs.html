@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programs & Fields of Study in Romania — Medicine, Dentistry, Pharmacy & More | GATE Education</title>
+<meta name="description" content="Study Medicine (6 years, 360 ECTS), Dentistry or Pharmacy in English or French — plus engineering, IT, business, law and arts at any Romanian university.">
+<link rel="icon" type="image/png" href="assets/gate-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .prog-feature { border-top: 4px solid var(--teal); }
+  .prog-feature .meta { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 4px; }
+  .other-fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .other-fields .f { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; font-weight: 700; font-size: 0.97rem; display: flex; align-items: center; gap: 10px; }
+  .other-fields .f::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex: none; }
+  @media (max-width: 920px) { .other-fields { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .other-fields { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <section class="page-hero" data-screen-label="Programs — Hero">
+    <div class="container">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a><span>/</span><span data-i18n="nav.programs">Programs</span></nav>
+      <h1 data-i18n="page.programs.title">Programs &amp; fields of study</h1>
+      <p class="lead">Medicine, Dentistry and Pharmacy are our specialty — but whatever you want to study, we manage the application end to end.</p>
+    </div>
+  </section>
+
+  <section class="section" data-screen-label="Programs — Featured medical">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Featured</span>
+        <h2>Medical programs taught in English &amp; French</h2>
+        <p>EU-recognized across all member states. Many programs admit by file, with no entrance exam.</p>
+      </div>
+      <div class="cards c3">
+        <div class="card prog-feature">
+          <h3>Medicine (MD)</h3>
+          <div class="meta"><span class="pill">6 years</span><span class="pill">360 ECTS</span><span class="pill gray">EN / FR</span></div>
+          <p>The full medical doctor program. Clinical training from year three in university hospitals. Tuition typically €7,500–€10,000/yr.</p>
+        </div>
+        <div class="card prog-feature">
+          <h3>Dentistry (DMD)</h3>
+          <div class="meta"><span class="pill">6 years</span><span class="pill gray">EN / FR</span></div>
+          <p>Strong practical focus with early patient contact. From €6,500/yr at UMF Craiova — among the most affordable in the EU.</p>
+        </div>
+        <div class="card prog-feature">
+          <h3>Pharmacy (PharmD)</h3>
+          <div class="meta"><span class="pill">5 years</span><span class="pill gray">EN / FR</span></div>
+          <p>Pharmaceutical sciences with lab-intensive training, recognized for practice across the European Union.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tinted" data-screen-label="Programs — All other fields">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Beyond medicine</span>
+        <h2>Any field. Any Romanian university.</h2>
+        <p>Whatever you want to study, GATE Education manages the application — same process, same end-to-end support.</p>
+      </div>
+      <div class="other-fields">
+        <div class="f">Engineering</div>
+        <div class="f">Computer Science / IT</div>
+        <div class="f">Business &amp; Economics</div>
+        <div class="f">Architecture</div>
+        <div class="f">Law</div>
+        <div class="f">Social Sciences</div>
+        <div class="f">Arts</div>
+        <div class="f">…and anything else</div>
+      </div>
+      <p style="margin-top:28px;"><a class="btn btn-amber" href="Apply.html" data-i18n="cta.apply">Apply Now</a></p>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/site.js"></script>
+<script>EBR.init({ active: "programs" });</script>
+
+</body>
+</html>

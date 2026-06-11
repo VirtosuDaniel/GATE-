@@ -1,0 +1,6 @@
+# EduBridgeRomania — instrucțiuni permanente
+
+- **Mobile + Desktop obligatoriu:** Tot ce se creează sau modifică în acest proiect trebuie optimizat la fel de bine pentru telefon și pentru desktop. Fiecare pagină/componentă nouă primește breakpoint-uri responsive (~920px, ~768px, ~480px, conform pattern-urilor existente în assets/styles.css), fără scroll orizontal, cu hit-target-uri de minim 44px pe mobil și text lizibil fără zoom.
+- Site multilingv (EN principal + AR/FR/RO via assets/i18n.js + tr-*.js); textele noi primesc data-i18n unde e cazul, iar layout-urile trebuie să funcționeze și în RTL (arabă) — folosește proprietăți logice (inset-inline-start, margin-inline etc.).
+- **Toate limbile, întotdeauna:** Orice modificare (text, layout, componente, stiluri) se aplică și se verifică în TOATE cele 4 limbi (EN/AR/FR/RO), nu doar în cea curentă. La schimbări de text englez, actualizează și cheile corespunzătoare din assets/i18n.js și assets/tr-ar.js / tr-fr.js / tr-ro.js (cheile dicționarelor sunt textul englez exact — dacă textul EN se schimbă, cheia trebuie schimbată identic). La schimbări de layout, testează și în RTL.
+- SEO complet (canonical, sitemap, og:image, structured data cu date reale) este ÎN AȘTEPTARE — se aplică atunci când userul furnizează: domeniul, datele de contact reale, imaginea og și linkurile sociale.

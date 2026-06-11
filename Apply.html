@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply — Start Your Application | GATE Education</title>
+<meta name="description" content="Apply to study in Romania. Tell us your goal — an GATE Education advisor will confirm your eligibility and guide your application end to end.">
+<link rel="icon" type="image/png" href="assets/gate-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .apply-wrap { max-width: 720px; margin-inline: auto; }
+  .apply-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 40px; }
+  .apply-card .step-body { display: grid; gap: 20px; }
+  .apply-nav { display: flex; justify-content: space-between; gap: 14px; margin-top: 30px; }
+  .upload-box { border: 1.5px dashed var(--border); border-radius: 12px; padding: 22px; text-align: center; color: var(--muted); font-size: 0.92rem; cursor: pointer; transition: border-color 0.15s; }
+  .upload-box:hover { border-color: var(--teal); color: var(--teal); }
+  .success-box { text-align: center; display: grid; gap: 16px; justify-items: center; padding: 20px 0; }
+  .success-box .big-check { width: 76px; height: 76px; border-radius: 50%; background: var(--teal-soft); color: var(--teal); display: grid; place-items: center; }
+  @media (max-width: 640px) { .apply-card { padding: 26px 20px; } }
+</style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <section class="page-hero" data-screen-label="Apply — Hero">
+    <div class="container">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a><span>/</span><span data-i18n="cta.apply">Apply Now</span></nav>
+      <h1 data-i18n="page.apply.title">Start your application</h1>
+      <p class="lead">Four short steps. An GATE Education advisor reviews every submission personally and replies within one working day.</p>
+    </div>
+  </section>
+
+  <section class="section" data-screen-label="Apply — Form">
+    <div class="container apply-wrap">
+      <div id="apply-root" data-react-root="true"></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/site.js"></script>
+<script>EBR.init({ active: "" });</script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+const T = (s) => window.EBR.t(s);
+
+const UNIS = [
+  "Not sure — recommend me",
+  "UMF Craiova",
+  "Carol Davila (Bucharest)",
+  "Iuliu Hațieganu (Cluj-Napoca)",
+  "Grigore T. Popa (Iași)",
+  "Victor Babeș (Timișoara)",
+  "Ovidius (Constanța)",
+  "G.E. Palade UMFST (Târgu Mureș)",
+  "Transilvania (Brașov)",
+  "Titu Maiorescu (Bucharest, private)",
+  "Another Romanian university"
+];
+
+const STEPS = ["Personal", "Study goal", "Background", "Message"];
+const FIELDS = ["Medicine", "Dentistry", "Pharmacy", "Other"];
+
+function Field({ label, hint, error, children }) {
+  return (
+    <div className={"field" + (error ? " error" : "")}>
+      <label>{label} {hint ? <span className="hint">({hint})</span> : null}</label>
+      {children}
+      <span className="err-msg">{error}</span>
+    </div>
+  );
+}
+
+function ApplyForm() {
+  const [step, setStep] = useState(0);
+  const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [, setLangTick] = useState(0);
+  const [f, setF] = useState({
+    name: "", email: "", phone: "", country: "",
+    field: "", fieldOther: "", university: UNIS[0], intake: "2026",
+    qualification: "", docs: "",
+    message: "", gdpr: false
+  });
+
+  useEffect(() => {
+    const bump = () => setLangTick((x) => x + 1);
+    window.addEventListener("ebr:lang", bump);
+    return () => window.removeEventListener("ebr:lang", bump);
+  }, []);
+
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
+
+  function validate() {
+    const er = {};
+    if (step === 0) {
+      if (!f.name.trim()) er.name = T("Please enter your full name.");
+      if (!/^\S+@\S+\.\S+$/.test(f.email)) er.email = T("Please enter a valid email.");
+      if (!f.phone.trim()) er.phone = T("Please enter your phone with country code.");
+      if (!f.country.trim()) er.country = T("Please enter your country or nationality.");
+    }
+    if (step === 1) {
+      if (!f.field) er.field = T("Please choose a field of study.");
+      if (f.field === "Other" && !f.fieldOther.trim()) er.fieldOther = T("Tell us what you'd like to study.");
+    }
+    if (step === 2) {
+      if (!f.qualification.trim()) er.qualification = T("Please enter your highest qualification.");
+    }
+    if (step === 3) {
+      if (!f.gdpr) er.gdpr = T("Please accept the privacy notice to continue.");
+    }
+    setErrors(er);
+    return Object.keys(er).length === 0;
+  }
+
+  function next() { if (validate()) { if (step === 3) setSent(true); else setStep(step + 1); } }
+  function back() { setErrors({}); setStep(Math.max(0, step - 1)); }
+
+  if (sent) {
+    return (
+      <div className="apply-card">
+        <div className="success-box">
+          <span className="big-check">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+          </span>
+          <h2>{T("Thank you")}, {f.name.split(" ")[0] || T("future student")}!</h2>
+          <p className="muted" style={{ maxWidth: 440 }}>{T("An GATE Education advisor will contact you shortly at")} <strong>{f.email}</strong>. {T("Want a faster answer?")}</p>
+          <a className="btn btn-teal" href="#" title="[WHATSAPP NUMBER]">{T("Chat on WhatsApp")}</a>
+          <p className="small muted">{T("Prototype note: no data was sent — form wiring happens at development time.")}</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="apply-card">
+      <div className="stepper" aria-label="Application progress">
+        {STEPS.map((s, i) => (
+          <div key={s} className={"s" + (i === step ? " active" : "") + (i < step ? " done" : "")}>
+            <span className="dot">{i < step ? "✓" : i + 1}</span>
+            <span className="lbl">{T(s)}</span>
+          </div>
+        ))}
+      </div>
+
+      {step === 0 && (
+        <div className="step-body">
+          <Field label={T("Full name")} error={errors.name}>
+            <input type="text" value={f.name} onChange={set("name")} placeholder={T("As written in your passport")} autoComplete="name" />
+          </Field>
+          <div className="form-row">
+            <Field label={T("Email")} error={errors.email}>
+              <input type="email" value={f.email} onChange={set("email")} placeholder="you@example.com" autoComplete="email" />
+            </Field>
+            <Field label={T("Phone")} hint={T("with country code")} error={errors.phone}>
+              <input type="tel" value={f.phone} onChange={set("phone")} placeholder="+971 50 123 4567" autoComplete="tel" />
+            </Field>
+          </div>
+          <Field label={T("Country / nationality")} error={errors.country}>
+            <input type="text" value={f.country} onChange={set("country")} placeholder={T("e.g. Jordan")} autoComplete="country-name" />
+          </Field>
+        </div>
+      )}
+
+      {step === 1 && (
+        <div className="step-body">
+          <Field label={T("Desired field of study")} error={errors.field}>
+            <select value={f.field} onChange={set("field")}>
+              <option value="">{T("Choose a field…")}</option>
+              {FIELDS.map((x) => <option key={x} value={x}>{T(x)}</option>)}
+            </select>
+          </Field>
+          {f.field === "Other" && (
+            <Field label={T("Tell us your field")} error={errors.fieldOther}>
+              <input type="text" value={f.fieldOther} onChange={set("fieldOther")} placeholder={T("e.g. Computer Science, Architecture…")} />
+            </Field>
+          )}
+          <div className="form-row">
+            <Field label={T("Preferred university")}>
+              <select value={f.university} onChange={set("university")}>
+                {UNIS.map((u) => <option key={u} value={u}>{T(u)}</option>)}
+              </select>
+            </Field>
+            <Field label={T("Intended intake year")}>
+              <select value={f.intake} onChange={set("intake")}>
+                <option>2026</option>
+                <option>2027</option>
+                <option>2028</option>
+              </select>
+            </Field>
+          </div>
+        </div>
+      )}
+
+      {step === 2 && (
+        <div className="step-body">
+          <Field label={T("Highest qualification")} error={errors.qualification}>
+            <input type="text" value={f.qualification} onChange={set("qualification")} placeholder={T("e.g. High-school diploma (science track), 2025")} />
+          </Field>
+          <Field label={T("Documents")} hint={T("optional — passport, diploma")}>
+            <div className="upload-box" role="button" tabIndex={0}>
+              ⤓ &nbsp;{T("Drop files here or click to upload")}<br />
+              <span className="small">{T("PDF / JPG, max 10 MB each — you can also send these later")}</span>
+            </div>
+          </Field>
+        </div>
+      )}
+
+      {step === 3 && (
+        <div className="step-body">
+          <Field label={T("Your message")} hint={T("optional — how can we help?")}>
+            <textarea rows="5" value={f.message} onChange={set("message")} placeholder={T("Anything we should know — budget, timeline, questions…")}></textarea>
+          </Field>
+          <div className={"field" + (errors.gdpr ? " error" : "")}>
+            <label className="checkbox-row">
+              <input type="checkbox" checked={f.gdpr} onChange={set("gdpr")} />
+              <span>{T("I agree that GATE Education may store and process my data to respond to my request, in line with the GDPR privacy notice.")}</span>
+            </label>
+            <span className="err-msg">{errors.gdpr}</span>
+          </div>
+        </div>
+      )}
+
+      <div className="apply-nav">
+        <button className="btn btn-outline" onClick={back} style={{ visibility: step === 0 ? "hidden" : "visible" }}>← {T("Back")}</button>
+        <button className={"btn " + (step === 3 ? "btn-amber" : "btn-teal")} onClick={next}>
+          {step === 3 ? T("Submit application") : T("Continue") + " →"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("apply-root")).render(<ApplyForm />);
+</script>
+
+</body>
+</html>
